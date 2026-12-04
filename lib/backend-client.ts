@@ -1,3 +1,5 @@
+import { headers } from "next/headers"
+
 export const API_URL = process.env.API_URL ?? "http://localhost:3002/api/v1"
 
 export interface UploadedFile {
@@ -27,10 +29,19 @@ export class ApiError extends Error {
 // passed alongside it.
 export async function backendFetch(path: string, init?: RequestInit) {
   const wantsNextCaching = "next" in (init ?? {})
+  const outgoingHeaders = new Headers(init?.headers)
+  // Production only accepts traffic through our private reverse proxy. Keep
+  // per-user auth/rate limits intact, without varying public cache keys by IP.
+  if (process.env.TRUST_PROXY_HEADERS === "true" && !wantsNextCaching) {
+    const requestHeaders = await headers()
+    const clientIp = requestHeaders.get("x-forwarded-for")?.split(",")[0]?.trim()
+    if (clientIp) outgoingHeaders.set("X-Forwarded-For", clientIp)
+  }
 
   return fetch(`${API_URL}${path}`, {
     ...(wantsNextCaching || init?.cache ? {} : { cache: "no-store" as const }),
     ...init,
+    headers: outgoingHeaders,
   })
 }
 

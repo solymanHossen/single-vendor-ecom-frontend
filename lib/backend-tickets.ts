@@ -1,3 +1,6 @@
+import { MAX_ATTACHMENTS } from "./shared-constants"
+export { MAX_ATTACHMENTS } from "./shared-constants"
+
 import { backendFetch, parseJson, type UploadedFile } from "@/lib/backend-client"
 import type { OrderStatus } from "@/lib/backend-commerce"
 
@@ -78,7 +81,7 @@ export interface NewTicketInput {
 }
 
 export const ADMIN_TICKET_PAGE_SIZE = 25
-export const MAX_ATTACHMENTS = 4
+
 
 function authed(accessToken: string, init: RequestInit = {}): RequestInit {
   return {

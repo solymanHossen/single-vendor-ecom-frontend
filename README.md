@@ -37,8 +37,7 @@ The storefront is at `http://localhost:3001`, the API is at
 `http://localhost:3002/api/docs`. PostgreSQL and Redis keep their existing
 host ports, `5433` and `6380`.
 
-The frontend runs Next.js in development mode because of the production build
-issue documented below. Its container uses Linux host networking so server
+The local frontend runs Next.js in development mode. Its container uses Linux host networking so server
 requests and uploaded image URLs can reach the API at `localhost:3002`.
 Source changes require rebuilding the frontend image.
 
@@ -108,10 +107,20 @@ Generated components are placed in `components/ui` and can be imported as:
 import { Button } from "@/components/ui/button";
 ```
 
-## Known issue: production build
+## Production deployment
 
-This project currently pins `next` to `16.4.0-canary.37` because of an unresolved upstream Next.js bug: the framework's auto-generated `/_global-error` page crashes during static prerendering with `TypeError: Cannot read properties of null (reading 'useContext')`. It affects Next.js 16.0.x through the latest canary and is tracked upstream in [vercel/next.js#95741](https://github.com/vercel/next.js/issues/95741), [#86178](https://github.com/vercel/next.js/issues/86178), and [discussion #94667](https://github.com/vercel/next.js/discussions/94667).
+The Dockerfile has separate `development`, `build` and `runtime` targets.
+Production builds explicitly use `NODE_ENV=production` and Next.js standalone
+output, copying only the server, static assets and public files into the final
+image. Production builds have been verified with the current pinned Next.js
+version; do not set `NODE_ENV=development` when building.
 
-**Impact:** `pnpm dev` works normally. `pnpm build` (and therefore production deploys) currently fails during the static export step until Vercel ships a fix.
+For a complete server deployment, keep this repository beside
+`single-vendor-ecommerce-api` and run its `deploy.sh`. The backend's
+`deploy/README.md` covers first deployment, IP/domain configuration, HTTPS,
+updates, backups and creating the first admin.
 
-**Workaround once a fix is released:** bump the `next` and `eslint-config-next` versions in `package.json` and re-run `pnpm build`. If it still fails, downgrading to the last known-good stable release, `next@15.5.25`, is a fallback (untested in this repo, but reported to predate the bug).
+`NEXT_PUBLIC_API_URL` is the browser-visible media API origin passed at image
+build time. `API_URL` is the private backend address read at runtime. Secrets
+are provided only at runtime. Store data and branding are rendered at request
+time, so the API does not have to be running while building the image.

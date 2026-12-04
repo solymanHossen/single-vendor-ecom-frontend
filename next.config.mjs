@@ -2,9 +2,11 @@ import { dirname } from "node:path"
 import { fileURLToPath } from "node:url"
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
+const publicApi = new URL(process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3002/api/v1")
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  output: "standalone",
   // The catalog moved from /shop and /product/:slug to /products and
   // /products/:id. Permanent redirects keep old bookmarks, shared links and
   // search-engine rankings working; the query string is carried over.
@@ -41,18 +43,13 @@ const nextConfig = {
         hostname: "images.unsplash.com",
       },
       {
-        protocol: "http",
-        hostname: "localhost",
-        port: "3002",
-        pathname: "/api/v1/storage/**",
+        protocol: publicApi.protocol.slice(0, -1),
+        hostname: publicApi.hostname,
+        port: publicApi.port,
+        pathname: `${publicApi.pathname.replace(/\/$/, "")}/storage/**`,
       },
     ],
-    // The backend (API_URL) runs on localhost in dev — Next 16 otherwise
-    // blocks optimizing images from local IPs by default (SSRF hardening).
-    // Harmless here: remotePatterns above already restricts this to the
-    // backend's own storage-stream path, and a real prod API_URL won't be
-    // "localhost" so this has no effect there.
-    dangerouslyAllowLocalIP: true,
+    dangerouslyAllowLocalIP: process.env.NODE_ENV !== "production",
   },
 }
 

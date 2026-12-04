@@ -1,3 +1,6 @@
+import { MAX_REVIEW_PHOTOS, REVIEW_SORTS } from "./shared-constants"
+export { MAX_REVIEW_PHOTOS, REVIEW_SORTS } from "./shared-constants"
+
 import { ApiError, backendFetch, parseJson, type UploadedFile } from "@/lib/backend-client"
 import { CATALOG_CACHE_TAG } from "@/lib/backend-storefront"
 
@@ -76,13 +79,8 @@ export interface ReviewQuery {
 }
 
 export const REVIEWS_PAGE_SIZE = 6
-export const MAX_REVIEW_PHOTOS = 5
-export const REVIEW_SORTS: ReadonlyArray<{ value: ReviewSort; label: string }> = [
-  { value: "recent", label: "Most recent" },
-  { value: "helpful", label: "Most helpful" },
-  { value: "highest", label: "Highest rating" },
-  { value: "lowest", label: "Lowest rating" },
-]
+
+
 
 /** Per-product cache tag, so one new review refreshes one product's page. */
 export const reviewsTag = (productId: number) => `reviews:${productId}`

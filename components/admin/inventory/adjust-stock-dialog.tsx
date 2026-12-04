@@ -8,7 +8,8 @@ import { adjustStockAction } from "@/actions/inventory.actions"
 import { INPUT_CLASS } from "@/components/admin/products/form-primitives"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
-import { MAX_STOCK, type ManualAdjustment } from "@/lib/backend-inventory"
+import { MAX_STOCK } from "@/lib/shared-constants"
+import { type ManualAdjustment } from "@/lib/backend-inventory"
 import { cn } from "@/lib/utils"
 
 const TYPES: Array<{ key: ManualAdjustment; label: string; hint: string; icon: typeof PackagePlus; sign: 1 | -1 | 0 }> = [

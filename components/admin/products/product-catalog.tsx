@@ -37,7 +37,7 @@ import type {
   AdminProductSort,
   CategoryNode,
 } from "@/lib/backend-admin-products"
-import { ADMIN_PAGE_SIZE } from "@/lib/backend-admin-products"
+import { ADMIN_PAGE_SIZE } from "@/lib/shared-constants"
 import { formatPrice } from "@/lib/format"
 import { productHref } from "@/lib/routes"
 import { cn } from "@/lib/utils"

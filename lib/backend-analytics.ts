@@ -1,6 +1,9 @@
+import { ANALYTICS_RANGES } from "./shared-constants"
+export { ANALYTICS_RANGES } from "./shared-constants"
+
 import { backendFetch, parseJson } from "./backend-client"
 
-export const ANALYTICS_RANGES = [7, 30, 90] as const
+
 export type AnalyticsRange = (typeof ANALYTICS_RANGES)[number]
 
 export type OrderStatus =

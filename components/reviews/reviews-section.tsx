@@ -15,14 +15,8 @@ import { HelpfulButton } from "@/components/reviews/helpful-button"
 import { ReviewComposer } from "@/components/reviews/review-composer"
 import { ReviewPhotos } from "@/components/reviews/review-photos"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
-import {
-  REVIEW_SORTS,
-  REVIEWS_PAGE_SIZE,
-  type MyReviewStatus,
-  type ProductReviews,
-  type Review,
-  type ReviewQuery,
-} from "@/lib/backend-reviews"
+import { REVIEW_SORTS } from "@/lib/shared-constants"
+import { REVIEWS_PAGE_SIZE, type MyReviewStatus, type ProductReviews, type Review, type ReviewQuery } from "@/lib/backend-reviews"
 import { formatDate } from "@/lib/format"
 import { cn, getInitials } from "@/lib/utils"
 

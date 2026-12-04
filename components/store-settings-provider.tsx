@@ -1,7 +1,8 @@
 "use client"
 
 import * as React from "react"
-import { DEFAULT_STORE_SETTINGS, type StoreSettings } from "@/lib/backend-settings"
+import { DEFAULT_STORE_SETTINGS } from "@/lib/shared-constants"
+import { type StoreSettings } from "@/lib/backend-settings"
 
 const StoreSettingsContext = React.createContext<StoreSettings>(DEFAULT_STORE_SETTINGS)
 
