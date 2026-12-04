@@ -16,5 +16,6 @@ jobs:
           git fetch origin main
           git reset --hard origin/main
           pnpm install --no-frozen-lockfile
+          git checkout -- pnpm-lock.yaml 2>/dev/null || true
           NODE_ENV=production pnpm build
           pm2 restart ecom-frontend
