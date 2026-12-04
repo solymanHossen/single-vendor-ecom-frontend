@@ -11,10 +11,11 @@ jobs:
     steps:
       - name: Pull latest code & build
         run: |
-          export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+          set -e
+          export PATH="/opt/homebrew/bin:/opt/homebrew/sbin:/opt/homebrew/Cellar/node/26.14.0/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:$HOME/.local/share/pnpm:$PATH"
           cd /Users/shuyaibcloud/apps/ecom-frontend/repo
           git fetch origin main
           git reset --hard origin/main
-          pnpm install --no-frozen-lockfile
+          pnpm install --no-frozen-lockfile --config.manage-package-manager-versions=false
           NODE_ENV=production pnpm build
           pm2 restart ecom-frontend
