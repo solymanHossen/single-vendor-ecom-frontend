@@ -1,5 +1,6 @@
 import { Cormorant_Garamond, Geist_Mono, Inter } from "next/font/google"
 import type { Metadata } from "next"
+import { connection } from "next/server"
 
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
@@ -13,6 +14,8 @@ import { cn } from "@/lib/utils";
 
 /** Title, description and favicon all come from the admin's store settings. */
 export async function generateMetadata(): Promise<Metadata> {
+  // Branding is runtime data; image builds must not require a running API.
+  await connection()
   const settings = await getStoreSettings()
   return {
     title: {
@@ -52,6 +55,7 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  await connection()
   const settings = await getStoreSettings()
   return (
     <html

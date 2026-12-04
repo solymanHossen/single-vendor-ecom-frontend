@@ -9,7 +9,8 @@ import {
   removeCartLineAction,
   updateCartLineAction,
 } from "@/actions/cart.actions"
-import { EMPTY_CART, type Cart, type CartLine } from "@/lib/backend-commerce"
+import { EMPTY_CART } from "@/lib/shared-constants"
+import { type Cart, type CartLine } from "@/lib/backend-commerce"
 
 interface AddInput {
   productId: number

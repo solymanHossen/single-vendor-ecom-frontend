@@ -86,7 +86,7 @@ async function rehostRefreshCookie(response: Response): Promise<void> {
 
   ;(await cookies()).set(REFRESH_COOKIE_NAME, value, {
     httpOnly: true,
-    secure: isProduction,
+    secure: isProduction && !process.env.NEXTAUTH_URL?.startsWith("http://"),
     sameSite: "strict",
     path: REFRESH_COOKIE_PATH,
     maxAge: maxAgeSeconds,

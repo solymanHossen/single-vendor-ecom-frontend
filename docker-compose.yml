@@ -2,7 +2,9 @@ name: singlevendor-ecommerce-frontend
 
 services:
   frontend:
-    build: .
+    build:
+      context: .
+      target: development
     restart: unless-stopped
     init: true
     # Local Linux setup: the API and stored image URLs use localhost:3002.

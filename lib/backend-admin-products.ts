@@ -1,3 +1,6 @@
+import { ADMIN_PAGE_SIZE } from "./shared-constants"
+export { ADMIN_PAGE_SIZE } from "./shared-constants"
+
 import { backendFetch, parseJson, type UploadedFile } from "@/lib/backend-client"
 
 // ── Types (mirror the NestJS entities; money arrives as decimal strings) ────
@@ -137,7 +140,7 @@ export interface Attribute {
 
 // ── Reads ───────────────────────────────────────────────────────────────────
 
-export const ADMIN_PAGE_SIZE = 20
+
 
 /** Fallback only — the real default comes from store settings (summary.lowStockThreshold). */
 export const LOW_STOCK_THRESHOLD = 5

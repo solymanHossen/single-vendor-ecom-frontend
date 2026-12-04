@@ -1,7 +1,8 @@
 // Mirrors images.remotePatterns in next.config.mjs. next/image throws at
 // render time for any host not listed there, so admin-supplied URLs on other
 // hosts are rendered unoptimized instead of crashing the component tree.
-const OPTIMIZABLE_HOSTS = new Set(["images.unsplash.com", "localhost"])
+const publicApi = new URL(process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3002/api/v1")
+const OPTIMIZABLE_HOSTS = new Set(["images.unsplash.com", publicApi.hostname])
 
 export function isOptimizableImage(url: string): boolean {
   try {

@@ -1,3 +1,6 @@
+import { EMPTY_CART, MAX_CART_LINE_QUANTITY } from "./shared-constants"
+export { EMPTY_CART, MAX_CART_LINE_QUANTITY } from "./shared-constants"
+
 import { backendFetch, parseJson } from "@/lib/backend-client"
 
 // Mirrors the NestJS cart / orders / addresses entities. Money arrives as
@@ -33,11 +36,11 @@ export interface Cart {
   hasIssues: boolean
 }
 
-export const EMPTY_CART: Cart = { items: [], totalItems: 0, totalPrice: "0", hasIssues: false }
+
 
 // Delivery fees and the free-delivery threshold are store settings
 // (useStoreSettings / getStoreSettings), not constants.
-export const MAX_CART_LINE_QUANTITY = 100
+
 
 export type CartCaller =
   | { accessToken: string; sessionId?: undefined }

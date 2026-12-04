@@ -1,3 +1,6 @@
+import { MAX_STOCK } from "./shared-constants"
+export { MAX_STOCK } from "./shared-constants"
+
 import { backendFetch, parseJson } from "@/lib/backend-client"
 
 // Mirrors the API's /admin/inventory entities.
@@ -107,7 +110,7 @@ export interface AdjustInput {
 }
 
 export const INVENTORY_PAGE_SIZE = 25
-export const MAX_STOCK = 100_000
+
 
 function authed(accessToken: string, init: RequestInit = {}): RequestInit {
   return {

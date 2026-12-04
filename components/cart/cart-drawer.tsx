@@ -14,7 +14,8 @@ import {
   Trash2,
   Truck,
   X, Flame } from "lucide-react"
-import { MAX_CART_LINE_QUANTITY, type CartLine } from "@/lib/backend-commerce"
+import { MAX_CART_LINE_QUANTITY } from "@/lib/shared-constants"
+import { type CartLine } from "@/lib/backend-commerce"
 import { useStoreSettings } from "@/components/store-settings-provider"
 import { formatPrice } from "@/lib/format"
 import { isOptimizableImage } from "@/lib/images"

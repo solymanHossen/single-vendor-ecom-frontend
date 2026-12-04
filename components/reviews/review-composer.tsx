@@ -33,7 +33,8 @@ import {
 } from "@/components/ui/alert-dialog"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
-import { MAX_REVIEW_PHOTOS, type MyReviewStatus, type OwnReview } from "@/lib/backend-reviews"
+import { MAX_REVIEW_PHOTOS } from "@/lib/shared-constants"
+import { type MyReviewStatus, type OwnReview } from "@/lib/backend-reviews"
 import { cn } from "@/lib/utils"
 
 const COMMENT_MAX = 2000

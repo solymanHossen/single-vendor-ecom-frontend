@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { LinkPending } from "@/components/catalog/link-pending"
-import { ANALYTICS_RANGES, type AnalyticsRange } from "@/lib/backend-analytics"
+import { ANALYTICS_RANGES } from "@/lib/shared-constants"
+import { type AnalyticsRange } from "@/lib/backend-analytics"
 import { cn } from "@/lib/utils"
 
 const LABELS: Readonly<Record<AnalyticsRange, string>> = {

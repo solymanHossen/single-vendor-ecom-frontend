@@ -1,3 +1,6 @@
+import { DEFAULT_STORE_SETTINGS } from "./shared-constants"
+export { DEFAULT_STORE_SETTINGS } from "./shared-constants"
+
 import { backendFetch, parseJson, type UploadedFile } from "@/lib/backend-client"
 
 /** Mirrors the API's SettingsEntity (the `app_settings` singleton). */
@@ -33,32 +36,7 @@ export type StoreSettingsPatch = Partial<StoreSettings>
 export const STORE_SETTINGS_CACHE_TAG = "store-settings"
 
 /** Used if the API is unreachable, so the storefront still renders. */
-export const DEFAULT_STORE_SETTINGS: StoreSettings = {
-  allowRegistration: true,
-  enableGoogleLogin: true,
-  storeName: "AURA",
-  tagline: "Next-gen tech & streetwear",
-  logoUrl: null,
-  faviconUrl: null,
-  supportEmail: null,
-  supportPhone: null,
-  whatsappNumber: null,
-  storeAddress: null,
-  businessHours: null,
-  facebookUrl: null,
-  instagramUrl: null,
-  youtubeUrl: null,
-  tiktokUrl: null,
-  shippingFeeInsideDhaka: 60,
-  shippingFeeOutsideDhaka: 120,
-  freeShippingThreshold: 10_000,
-  lowStockThreshold: 5,
-  announcementEnabled: true,
-  announcementMessage: "100% authentic products · Cash on delivery nationwide · 7-day easy returns",
-  announcementPromotion: true,
-  metaTitle: null,
-  metaDescription: null,
-}
+
 
 /**
  * Read on every page (layout, header, footer). Tagged so a save in the
