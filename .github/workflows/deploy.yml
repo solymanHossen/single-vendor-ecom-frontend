@@ -1,0 +1,20 @@
+name: Deploy Frontend to M4 Mac mini
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+    steps:
+      - name: Pull latest code & build
+        run: |
+          export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+          cd /Users/shuyaibcloud/apps/ecom-frontend/repo
+          git fetch origin main
+          git reset --hard origin/main
+          pnpm install --frozen-lockfile
+          NODE_ENV=production pnpm build
+          pm2 restart ecom-frontend
