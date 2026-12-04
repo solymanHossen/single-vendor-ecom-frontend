@@ -1,0 +1,28 @@
+name: singlevendor-ecommerce-frontend
+
+services:
+  frontend:
+    build: .
+    restart: unless-stopped
+    init: true
+    # Local Linux setup: the API and stored image URLs use localhost:3002.
+    network_mode: host
+    env_file: .env.local
+    environment:
+      API_URL: http://localhost:3002/api/v1
+      NEXTAUTH_URL: http://localhost:3001
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "require('http').get('http://127.0.0.1:3001/api/auth/session',r=>process.exit(r.statusCode===200?0:1)).on('error',()=>process.exit(1))"
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 90s
+    logging:
+      driver: json-file
+      options:
+        max-size: '10m'
+        max-file: '3'

@@ -16,10 +16,31 @@ Install dependencies and start the dev server:
 
 ```bash
 pnpm install
-pnpm dev
+pnpm dev --port 3001
 ```
 
-The app runs at [http://localhost:3000](http://localhost:3000).
+The app runs at [http://localhost:3001](http://localhost:3001).
+
+### Local Docker setup (Linux)
+
+Set `PORT=3002` and `APP_URL=http://localhost:3002` in the backend's `.env`.
+Create this frontend's `.env.local` from `.env.example` and set the auth secrets.
+From this frontend directory, start both projects:
+
+```bash
+docker compose --project-directory ../single-vendor-ecommerce-api up -d --build
+docker compose up -d --build
+```
+
+The storefront is at `http://localhost:3001`, the API is at
+`http://localhost:3002/api/v1`, and Swagger is at
+`http://localhost:3002/api/docs`. PostgreSQL and Redis keep their existing
+host ports, `5433` and `6380`.
+
+The frontend runs Next.js in development mode because of the production build
+issue documented below. Its container uses Linux host networking so server
+requests and uploaded image URLs can reach the API at `localhost:3002`.
+Source changes require rebuilding the frontend image.
 
 ### Environment variables
 
