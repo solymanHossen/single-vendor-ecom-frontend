@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation"
 import { cn } from "@/lib/utils"
 
 function parts(target: number, now: number) {
-  const ms = Math.max(0, target - now)
+  const ms = Number.isFinite(target) ? Math.max(0, target - now) : 0
   return {
     done: ms === 0,
     days: Math.floor(ms / 86_400_000),
@@ -27,11 +27,13 @@ export function Countdown({
   serverNow,
   size = "md",
   className,
+  refreshOnEnd = true,
 }: {
   target: string
   serverNow: number
   size?: "sm" | "md" | "lg"
   className?: string
+  refreshOnEnd?: boolean
 }) {
   const router = useRouter()
   const end = new Date(target).getTime()
@@ -43,16 +45,23 @@ export function Countdown({
     return () => window.clearInterval(timer)
   }, [])
 
-  const refreshed = React.useRef(false)
+  const refreshedTarget = React.useRef<number | null>(null)
   React.useEffect(() => {
-    if (done && !refreshed.current && Date.now() >= end) {
-      refreshed.current = true
+    if (
+      refreshOnEnd &&
+      done &&
+      refreshedTarget.current !== end &&
+      Number.isFinite(end)
+    ) {
+      refreshedTarget.current = end
       router.refresh()
     }
-  }, [done, end, router])
+  }, [done, end, refreshOnEnd, router])
 
   const units = [
-    ...(days > 0 ? [{ value: String(days), label: days === 1 ? "day" : "days" }] : []),
+    ...(days > 0
+      ? [{ value: String(days), label: days === 1 ? "day" : "days" }]
+      : []),
     { value: pad(hours), label: "hrs" },
     { value: pad(minutes), label: "min" },
     { value: pad(seconds), label: "sec" },
@@ -67,7 +76,10 @@ export function Countdown({
       {units.map((unit, index) => (
         <React.Fragment key={unit.label}>
           {index > 0 && size !== "sm" && (
-            <span className="text-lg font-semibold opacity-50" aria-hidden="true">
+            <span
+              className="text-lg font-semibold opacity-50"
+              aria-hidden="true"
+            >
               :
             </span>
           )}
@@ -90,7 +102,12 @@ export function Countdown({
             >
               {unit.value}
             </span>
-            <span className={cn("mt-1 uppercase opacity-75", size === "sm" ? "text-[9px]" : "text-[10px] tracking-wider")}>
+            <span
+              className={cn(
+                "mt-1 uppercase opacity-75",
+                size === "sm" ? "text-[9px]" : "text-[10px] tracking-wider"
+              )}
+            >
               {unit.label}
             </span>
           </span>

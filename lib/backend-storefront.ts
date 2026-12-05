@@ -62,7 +62,7 @@ export async function getCatalogPage(
   const response = await backendFetch(
     `/storefront/products?${params.toString()}`,
     {
-      next: { tags: [CATALOG_CACHE_TAG], revalidate: 60 },
+      cache: "no-store",
     }
   )
   if (response.status === 404) return null
@@ -80,10 +80,9 @@ export async function getProductDetail(
 ): Promise<ProductDetail | null> {
   const response = await backendFetch(
     `/storefront/products/${encodeURIComponent(idOrSlug)}`,
-    { next: { tags: [CATALOG_CACHE_TAG], revalidate: 60 } }
+    { cache: "no-store" }
   )
   if (response.status === 404) return null
   const parsed = await parseJson<{ data: ProductDetail }>(response)
   return parsed.data
 }
-

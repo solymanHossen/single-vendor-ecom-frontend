@@ -4,6 +4,7 @@ import type { CollectionKey } from "./storefront-types"
 // and catalog pages can never disagree on a link's shape.
 
 export const PRODUCTS_PATH = "/products"
+export const OFFERS_PATH = "/offers"
 
 export function categoryHref(slug: string): string {
   return `${PRODUCTS_PATH}?category=${encodeURIComponent(slug)}`

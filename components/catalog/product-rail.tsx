@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils"
 
 interface ProductRailProps {
   title: string
+  titleClassName?: string
   description?: string
   action?: React.ReactNode
   /** Server-rendered cards, one per child element. */
@@ -20,6 +21,7 @@ interface ProductRailProps {
 export function ProductRail({
   title,
   description,
+  titleClassName,
   action,
   children,
 }: ProductRailProps) {
@@ -53,7 +55,12 @@ export function ProductRail({
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="space-y-1.5">
-          <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+          <h2
+            className={cn(
+              "text-2xl font-semibold tracking-tight text-foreground sm:text-3xl",
+              titleClassName
+            )}
+          >
             {title}
           </h2>
           {description && (

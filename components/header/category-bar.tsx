@@ -22,7 +22,7 @@ interface CategoryBarProps {
 // Keep every state on a dark surface: the shared menu primitive uses light
 // focus/open backgrounds, which otherwise wash out this bar's pale labels.
 const DEPARTMENT_CONTROL =
-  "h-10 rounded-lg border-0 bg-transparent! px-3.5 text-[13px] font-semibold text-slate-100! transition-[background-color,color,box-shadow] duration-150 hover:bg-[#21546a]! hover:text-cyan-100! focus:bg-[#21546a]! focus:text-cyan-100! focus-visible:ring-2 focus-visible:ring-cyan-200/70 data-open:bg-[#21546a]! data-open:text-cyan-100! data-open:hover:bg-[#21546a]! data-open:focus:bg-[#21546a]! data-popup-open:bg-[#21546a]! data-popup-open:hover:bg-[#21546a]! motion-reduce:transition-none"
+  "h-10 rounded-lg border-0 bg-transparent! px-3.5 text-[13px] font-semibold text-primary-foreground! transition-[background-color,color] duration-150 hover:bg-primary-foreground/15! focus:bg-primary-foreground/15! focus-visible:ring-2 focus-visible:ring-primary-foreground/60 data-open:bg-primary-foreground/15! data-open:hover:bg-primary-foreground/15! data-open:focus:bg-primary-foreground/15! data-popup-open:bg-primary-foreground/15! data-popup-open:hover:bg-primary-foreground/15! motion-reduce:transition-none"
 
 /** One shared viewport keeps even the last department's submenu on screen. */
 export function CategoryBar({
@@ -34,7 +34,7 @@ export function CategoryBar({
 
   const close = () => onMenuChange("")
   return (
-    <div className="hidden border-y border-cyan-200/15 bg-[linear-gradient(110deg,#0c2035_0%,#12374b_60%,#165469_100%)] text-slate-100 shadow-[0_3px_12px_-6px_rgb(8_32_50/0.4)] lg:block">
+    <div className="hidden bg-primary text-primary-foreground shadow-sm lg:block">
       <div className="page-container">
         <NavigationMenu
           aria-label="Shop by department"
@@ -57,16 +57,16 @@ export function CategoryBar({
                     </NavigationMenuTrigger>
                     <NavigationMenuContent className="p-0!">
                       <div className="grid max-h-[calc(100dvh-12rem)] w-[100cqw] grid-cols-[270px_1fr] overflow-y-auto overscroll-contain bg-card text-card-foreground xl:grid-cols-[300px_1fr]">
-                        <div className="flex flex-col items-start gap-6 bg-[linear-gradient(145deg,#102b43_0%,#155269_100%)] p-7 text-slate-100 xl:p-8">
+                        <div className="flex flex-col items-start gap-6 bg-primary p-7 text-primary-foreground xl:p-8">
                           <div>
-                            <p className="mb-3 text-[11px] font-semibold tracking-[0.16em] text-cyan-100/80 uppercase">
+                            <p className="mb-3 text-[11px] font-semibold tracking-[0.16em] text-primary-foreground/75 uppercase">
                               Explore department
                             </p>
-                            <h2 className="text-[28px] leading-tight font-semibold tracking-tight text-white xl:text-3xl">
+                            <h2 className="text-[28px] leading-tight font-semibold tracking-tight text-primary-foreground xl:text-3xl">
                               {category.name}
                             </h2>
                             {category.description && (
-                              <p className="mt-4 line-clamp-4 text-[15px] leading-relaxed text-slate-200">
+                              <p className="mt-4 line-clamp-4 text-[15px] leading-relaxed text-primary-foreground/85">
                                 {category.description}
                               </p>
                             )}
@@ -75,7 +75,7 @@ export function CategoryBar({
                             <Link
                               href={categoryHref(category.slug)}
                               onClick={close}
-                              className="mt-auto w-full justify-between gap-3 rounded-xl bg-white! px-4 py-3.5 text-[15px] font-semibold text-slate-900! shadow-sm hover:bg-cyan-100! focus:bg-cyan-100!"
+                              className="mt-auto w-full justify-between gap-3 rounded-xl bg-background! px-4 py-3.5 text-[15px] font-semibold text-foreground! shadow-sm hover:bg-background/90! focus:bg-background/90!"
                             >
                               View all {category.name}{" "}
                               <ArrowRight className="size-4 shrink-0" />

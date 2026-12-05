@@ -73,7 +73,7 @@ type Errors = Partial<Record<"name" | "slug" | "discountValue" | "maxDiscountAmo
 
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 const MAX_PERCENT = 90
-const ACCENTS = ["#1d4ed8", "#be123c", "#0f766e", "#7c3aed", "#c2410c", "#111827"] as const
+const ACCENTS = [DEFAULT_ACCENT, "#be123c", "#0f766e", "#7c3aed", "#c2410c", "#111827"] as const
 
 function slugify(value: string): string {
   return value
@@ -836,12 +836,12 @@ export function CampaignEditor({
                 {
                   key: "isActive" as const,
                   title: form.isActive ? "Published" : "Draft",
-                  body: form.isActive ? "Goes live at the start time, off at the end." : "Only staff can see it. Nothing is discounted.",
+                  body: form.isActive ? "Appears in Special Offers. Sale prices apply automatically between the start and end times." : "Only staff can see it. Publish to show this campaign in Special Offers.",
                 },
                 {
                   key: "isFeatured" as const,
                   title: "Feature on the homepage",
-                  body: "Shows the sale with its countdown while it's live.",
+                  body: "Shows this sale with its banner and countdown in the homepage Flash Sale while live. Other published campaigns remain available in Special Offers.",
                 },
               ].map((toggle) => (
                 <label key={toggle.key} className="flex cursor-pointer items-start justify-between gap-4 rounded-2xl bg-muted/50 p-4">

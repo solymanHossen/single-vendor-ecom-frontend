@@ -6,7 +6,7 @@ import { formatDate } from "@/lib/format"
 import { isOptimizableImage } from "@/lib/images"
 import { cn } from "@/lib/utils"
 
-export const DEFAULT_ACCENT = "#1d4ed8"
+export const DEFAULT_ACCENT = "#1d6486"
 
 /** Full-bleed sale header: accent gradient (or banner), headline offer and a live countdown. */
 export function CampaignHero({
@@ -14,12 +14,15 @@ export function CampaignHero({
   productCount,
   serverNow,
   compact = false,
+  refreshOnEnd = true,
 }: {
   campaign: PublicCampaign
   productCount: number
   serverNow: number
   compact?: boolean
+  refreshOnEnd?: boolean
 }) {
+  const Heading = compact ? "h2" : "h1"
   const accent = campaign.accentColor ?? DEFAULT_ACCENT
   const cap =
     campaign.discountType === "PERCENTAGE" && campaign.maxDiscountAmount
@@ -30,7 +33,9 @@ export function CampaignHero({
     <section
       className={cn(
         "relative isolate overflow-hidden rounded-3xl text-white",
-        compact ? "px-6 py-8 sm:px-10 sm:py-10" : "px-6 py-12 sm:px-12 sm:py-16 lg:py-20"
+        compact
+          ? "px-6 py-8 sm:px-10 sm:py-10"
+          : "px-6 py-12 sm:px-12 sm:py-16 lg:py-20"
       )}
       style={{ backgroundColor: accent }}
     >
@@ -57,6 +62,8 @@ export function CampaignHero({
         />
       )}
 
+      <div className="absolute inset-0 -z-10 bg-black/35" aria-hidden="true" />
+
       <div className="flex flex-wrap items-end justify-between gap-8">
         <div className="max-w-2xl space-y-4">
           <p className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3.5 py-1.5 text-sm font-semibold backdrop-blur-sm">
@@ -65,19 +72,42 @@ export function CampaignHero({
             ) : (
               <CalendarClock className="size-4" aria-hidden="true" />
             )}
-            {campaign.status === "LIVE" ? "Live now" : campaign.status === "SCHEDULED" ? "Coming soon" : "This sale has ended"}
+            {campaign.status === "LIVE"
+              ? "Live now"
+              : campaign.status === "SCHEDULED"
+                ? "Coming soon"
+                : "This sale has ended"}
           </p>
-          <h1 className={cn("font-semibold tracking-tight", compact ? "text-3xl sm:text-4xl" : "text-4xl sm:text-5xl lg:text-6xl")}>
+          <Heading
+            className={cn(
+              "font-semibold tracking-tight",
+              compact
+                ? "text-3xl sm:text-4xl"
+                : "text-4xl sm:text-5xl lg:text-6xl"
+            )}
+          >
             {campaign.name}
-          </h1>
-          <p className={cn("font-semibold", compact ? "text-xl" : "text-2xl sm:text-3xl")}>
+          </Heading>
+          <p
+            className={cn(
+              "font-semibold",
+              compact ? "text-xl" : "text-2xl sm:text-3xl"
+            )}
+          >
             {campaign.label}
-            <span className="text-base font-medium opacity-80 sm:text-lg">{cap}</span>
+            <span className="text-base font-medium opacity-80 sm:text-lg">
+              {cap}
+            </span>
           </p>
-          {campaign.tagline && <p className="text-base opacity-85 sm:text-lg">{campaign.tagline}</p>}
+          {campaign.tagline && (
+            <p className="text-base opacity-85 sm:text-lg">
+              {campaign.tagline}
+            </p>
+          )}
           {!compact && productCount > 0 && (
             <p className="text-sm opacity-75">
-              {productCount} {productCount === 1 ? "product" : "products"} in this sale
+              {productCount} {productCount === 1 ? "product" : "products"} in
+              this sale
             </p>
           )}
         </div>
@@ -86,10 +116,15 @@ export function CampaignHero({
           <div className="space-y-2">
             <p className="flex items-center gap-2 text-sm font-medium opacity-85">
               <Timer className="size-4" aria-hidden="true" />
-              {campaign.status === "LIVE" ? "Ends in" : `Starts ${formatDate(campaign.startsAt, true)} · in`}
+              {campaign.status === "LIVE"
+                ? "Ends in"
+                : `Starts ${formatDate(campaign.startsAt, true)} · in`}
             </p>
             <Countdown
-              target={campaign.status === "LIVE" ? campaign.endsAt : campaign.startsAt}
+              refreshOnEnd={refreshOnEnd}
+              target={
+                campaign.status === "LIVE" ? campaign.endsAt : campaign.startsAt
+              }
               serverNow={serverNow}
               size={compact ? "md" : "lg"}
             />
@@ -97,7 +132,8 @@ export function CampaignHero({
         )}
         {campaign.status === "ENDED" && (
           <p className="rounded-2xl bg-black/25 px-4 py-3 text-sm backdrop-blur-sm">
-            Ended {formatDate(campaign.endsAt, true)}. Prices are back to normal.
+            Ended {formatDate(campaign.endsAt, true)}. Prices are back to
+            normal.
           </p>
         )}
       </div>
