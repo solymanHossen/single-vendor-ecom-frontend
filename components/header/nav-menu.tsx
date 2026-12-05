@@ -10,7 +10,7 @@ import { discountPercent, formatPrice } from "@/lib/format"
 import { isOptimizableImage, sizedImage } from "@/lib/images"
 import {
   categoryHref,
-  collectionHref,
+  OFFERS_PATH,
   productHref,
   PRODUCTS_PATH,
 } from "@/lib/routes"
@@ -455,7 +455,7 @@ export function NavMenu({
           <NavigationMenuItem>
             <NavigationMenuLink asChild>
               <Link
-                href={collectionHref("on-sale")}
+                href={OFFERS_PATH}
                 onClick={() => onTabChange?.("shop")}
                 className={cn(LINK_CLASS, "gap-1.5")}
               >

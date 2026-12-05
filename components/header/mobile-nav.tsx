@@ -17,7 +17,7 @@ import {
 } from "lucide-react"
 import Image from "next/image"
 import { isOptimizableImage } from "@/lib/images"
-import { categoryHref, collectionHref, PRODUCTS_PATH } from "@/lib/routes"
+import { categoryHref, OFFERS_PATH, PRODUCTS_PATH } from "@/lib/routes"
 import type { StorefrontNavigation } from "@/lib/storefront-types"
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
@@ -124,7 +124,7 @@ export function MobileNav({
               All products
             </Link>
             <Link
-              href={collectionHref("on-sale")}
+              href={OFFERS_PATH}
               onClick={handleNavigate}
               className="flex items-center justify-center gap-2 rounded-xl border border-border/60 p-2.5 text-xs font-semibold text-foreground hover:bg-muted"
             >

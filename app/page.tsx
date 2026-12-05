@@ -12,8 +12,10 @@ import { getHeroBanners, type HeroBanner } from "@/lib/backend-hero"
 import { getCatalogPage, getNavigation } from "@/lib/backend-storefront"
 import { collectionHref } from "@/lib/routes"
 import type { CatalogPage } from "@/lib/storefront-types"
-import { getFeaturedCampaign } from "@/lib/backend-campaigns"
+import { getFeaturedCampaign, getPublicOffers } from "@/lib/backend-campaigns"
 import { FlashSale } from "@/components/home/flash-sale"
+import { OffersRefresh } from "@/components/campaigns/offers-refresh"
+import { offerSchedule } from "@/lib/offer-state"
 import { ElectronicsCategories } from "@/components/home/electronics-categories"
 
 function toBannerSlide(banner: HeroBanner) {
@@ -51,7 +53,7 @@ function RailLink({ href, label }: { href: string; label: string }) {
 /**
  * Home page flow: category navigation → hero → flash sale → departments → collections → new arrivals →
  * live offer → best sellers. Every section is server-rendered from live
- * catalog data (cached 60s), so the page is fast, crawlable and never shows
+ * catalog data with current campaign prices, so the page is fast, crawlable and never shows
  * placeholder products.
  */
 export default async function Page() {
@@ -63,6 +65,7 @@ export default async function Page() {
     newArrivals,
     bestSellers,
     featuredCampaign,
+    publicOffers,
   ] = await Promise.all([
     getHeroBanners("MAIN"),
     getHeroBanners("SIDE"),
@@ -78,12 +81,14 @@ export default async function Page() {
       getCatalogPage({ sort: "best-selling", page: 1 }, { limit: 8 })
     ),
     getFeaturedCampaign(),
+    getPublicOffers(),
   ])
   // eslint-disable-next-line react-hooks/purity -- request time, seeds the countdown
   const now = Date.now()
 
   return (
     <div className="flex min-h-screen flex-col bg-background font-sans text-foreground antialiased selection:bg-primary selection:text-primary-foreground">
+      <OffersRefresh boundaries={offerSchedule(publicOffers, now).boundaries} />
       <Header />
       <main className="flex flex-1 flex-col">
         <HeroSection
