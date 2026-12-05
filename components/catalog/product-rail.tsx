@@ -51,7 +51,7 @@ export function ProductRail({
 
   return (
     <div className="space-y-6">
-      <div className="flex items-end justify-between gap-4">
+      <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="space-y-1.5">
           <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
             {title}

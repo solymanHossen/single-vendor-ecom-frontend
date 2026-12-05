@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils"
 import { Logo } from "@/components/brand/logo"
 import { AnnouncementBar } from "./announcement-bar"
 import { NavMenu } from "./nav-menu"
+import { CategoryBar } from "./category-bar"
 import { SearchCommand } from "./search-command"
 import { CartTrigger } from "./cart-trigger"
 import { useCart } from "@/components/cart/cart-provider"
@@ -32,7 +33,7 @@ export interface HeaderShellProps extends HeaderProps {
 }
 
 /**
- * Interactive half of the header (scroll elevation, menus, search palette).
+ * Interactive half of the header (category navigation, menus, search palette).
  * Data is fetched by the server `Header` and handed in as `navigation`.
  */
 export function HeaderShell({
@@ -46,63 +47,14 @@ export function HeaderShell({
   onWishlistClick,
 }: HeaderShellProps) {
   const cartCount = useCart().cart.totalItems
-  const [isScrolled, setIsScrolled] = React.useState(false)
-  // Shared so the mobile drawer's "Search" button opens the same palette.
   const [isSearchOpen, setIsSearchOpen] = React.useState(false)
-
-  // Monitor scroll for dynamic elevation transition
-  React.useEffect(() => {
-    // Hysteresis (collapse past 48px, expand under 8px) plus rAF throttling:
-    // collapsing the promo bar shortens the page, and a single threshold
-    // would make the header flicker when the scroll position sits near it.
-    let frame = 0
-    function handleScroll() {
-      cancelAnimationFrame(frame)
-      frame = requestAnimationFrame(() => {
-        const y = window.scrollY
-        setIsScrolled((previous) => (previous ? y > 8 : y > 48))
-      })
-    }
-    handleScroll()
-    window.addEventListener("scroll", handleScroll, { passive: true })
-    return () => {
-      cancelAnimationFrame(frame)
-      window.removeEventListener("scroll", handleScroll)
-    }
-  }, [])
+  const [openMenu, setOpenMenu] = React.useState("")
 
   return (
     <header className="sticky top-0 z-40 w-full">
-      {/* Promo bar folds away on scroll (animated grid-rows 1fr → 0fr), so
-          the sticky header shrinks to a single slim bar while browsing. */}
-      <div
-        className={cn(
-          "grid transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none",
-          isScrolled ? "grid-rows-[0fr]" : "grid-rows-[1fr]"
-        )}
-        inert={isScrolled}
-      >
-        <div className="overflow-hidden">
-          <AnnouncementBar promotion={navigation.promotion} />
-        </div>
-      </div>
-
-      {/* Main navigation bar — fixed heights (72px → 60px on scroll) animate
-          smoothly, unlike padding changes, and keep every control centred. */}
-      <div
-        className={cn(
-          "w-full border-b backdrop-blur-xl backdrop-saturate-150 transition-[background-color,border-color,box-shadow] duration-300",
-          isScrolled
-            ? "border-border/70 bg-background/85 shadow-[0_4px_20px_-12px_rgb(0_0_0/0.18)]"
-            : "border-border/50 bg-background"
-        )}
-      >
-        <div
-          className={cn(
-            "page-container flex items-center justify-between gap-6 transition-[height] duration-300 ease-out motion-reduce:transition-none",
-            isScrolled ? "h-15" : "h-18"
-          )}
-        >
+      <AnnouncementBar promotion={navigation.promotion} />
+      <div className="w-full border-b border-border/60 bg-background">
+        <div className="page-container flex h-20 items-center justify-between gap-3 lg:gap-6">
           {/* Left: Mobile Nav Drawer + Architectural Brand Logo */}
           <div className="flex items-center gap-2 sm:gap-3">
             <MobileNav
@@ -116,21 +68,21 @@ export function HeaderShell({
               href="/"
               onClick={() => onTabChange?.("home")}
               aria-label="Home"
-              // flex (not inline) so the logo centres on the bar instead of
-              // sitting on the text baseline; it eases 56px → 44px with the bar.
-              className={cn(
-                "flex items-center rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-                "[&_img]:transition-[height] [&_img]:duration-300 [&_img]:ease-out motion-reduce:[&_img]:transition-none",
-                isScrolled && "[&_img]:h-11"
-              )}
+              className="flex items-center rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             >
-              <Logo size="lg" framed={false} />
+              <Logo
+                size="md"
+                framed={false}
+                className="[&_img]:max-w-28 sm:[&_img]:max-w-45"
+              />
             </Link>
           </div>
 
           {/* Center: Desktop Navigation Menu */}
           <NavMenu
             navigation={navigation}
+            openMenu={openMenu}
+            onMenuChange={setOpenMenu}
             activeTab={activeTab}
             onTabChange={onTabChange}
             onScrollToSection={onScrollToSection}
@@ -152,7 +104,7 @@ export function HeaderShell({
               variant="ghost"
               size="icon"
               onClick={onWishlistClick}
-              className="relative size-9 rounded-full transition-colors hover:bg-muted/80"
+              className="relative hidden size-9 rounded-full transition-colors hover:bg-muted/80 sm:inline-flex"
               aria-label="Saved Wishlist"
               asChild={!onWishlistClick}
             >
@@ -197,6 +149,11 @@ export function HeaderShell({
           </div>
         </div>
       </div>
+      <CategoryBar
+        categories={navigation.categories}
+        openMenu={openMenu}
+        onMenuChange={setOpenMenu}
+      />
     </header>
   )
 }

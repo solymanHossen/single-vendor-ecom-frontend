@@ -32,15 +32,21 @@ const SIZES = {
 /** The store's uploaded logo (Admin → Settings), or the bundled mark as a fallback. */
 export function Logo({ size = "sm", framed = true, className }: LogoProps) {
   const { logoUrl, storeName } = useStoreSettings()
-  const src = logoUrl ?? "/aura-logo.png"
+  const src = logoUrl ?? "/talunida-tech-logo.svg"
   const box = SIZES[size]
 
   return (
-    <span className={cn("group inline-flex shrink-0 items-center select-none", className)}>
+    <span
+      className={cn(
+        "group inline-flex shrink-0 items-center select-none",
+        className
+      )}
+    >
       <span
         className={cn(
           "inline-flex items-center transition-transform duration-200 group-hover:scale-[1.03]",
-          framed && "rounded-xl border border-border/40 bg-background/60 p-1 shadow-sm backdrop-blur-sm"
+          framed &&
+            "rounded-xl border border-border/40 bg-background/60 p-1 shadow-sm backdrop-blur-sm"
         )}
       >
         <Image
@@ -51,9 +57,13 @@ export function Logo({ size = "sm", framed = true, className }: LogoProps) {
           // real box — fixed height, width from the image's own ratio. (Both
           // attributes differ from the rendered size, so next/image doesn't
           // flag a one-sided resize.)
-          width={box.maxWidth * 2}
-          height={box.height * 2}
-          className={cn("w-auto rounded-md object-contain", box.className)}
+          width={logoUrl ? box.maxWidth * 2 : 536}
+          height={logoUrl ? box.height * 2 : 144}
+          className={cn(
+            "w-auto rounded-md object-contain",
+            !logoUrl && "dark:brightness-0 dark:invert",
+            box.className
+          )}
           priority
         />
       </span>

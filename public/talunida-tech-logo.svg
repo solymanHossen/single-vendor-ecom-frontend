@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="268" height="72" viewBox="0 0 268 72" fill="none">
+  <title>Talunida Tech</title>
+  <defs>
+    <linearGradient id="brand" x1="6" y1="4" x2="66" y2="68" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#197CA2"/>
+      <stop offset="1" stop-color="#0B354F"/>
+    </linearGradient>
+    <linearGradient id="signal" x1="43" y1="37" x2="58" y2="57" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#86F1F2"/>
+      <stop offset="1" stop-color="#38BFD9"/>
+    </linearGradient>
+  </defs>
+  <path d="M18 4H54L68 18V54L54 68H18L4 54V18L18 4Z" fill="url(#brand)"/>
+  <path d="M19 8H52L64 20" stroke="white" stroke-opacity=".2" stroke-width="1.5"/>
+  <path d="M17 22H55L47 31H40V54H30V31H17V22Z" fill="white"/>
+  <path d="M47 38H56V49L47 58V38Z" fill="url(#signal)"/>
+  <path d="M17 60H27" stroke="#69DCE6" stroke-width="2" stroke-linecap="round"/>
+  <text x="83" y="37" fill="#123D54" font-family="Inter,Arial,Helvetica,sans-serif" font-size="30" font-weight="800" letter-spacing="-1.1">TALUNIDA</text>
+  <text x="85" y="57" fill="#177D9A" font-family="Inter,Arial,Helvetica,sans-serif" font-size="12" font-weight="700" letter-spacing="5.8">TECH</text>
+</svg>

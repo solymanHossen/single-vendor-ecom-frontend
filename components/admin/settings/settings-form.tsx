@@ -434,7 +434,7 @@ export function SettingsForm({ initial }: { initial: StoreSettings }) {
                   <input {...text("storeName")} maxLength={60} className={INPUT_CLASS} />
                 </Field>
                 <Field id="tagline" label="Tagline" optional counter={{ value: form.tagline.length, max: 120 }}>
-                  <input {...text("tagline")} maxLength={120} placeholder="Next-gen tech & streetwear" className={INPUT_CLASS} />
+                  <input {...text("tagline")} maxLength={120} placeholder="Electronics, PC components & gaming" className={INPUT_CLASS} />
                 </Field>
               </div>
             </div>

@@ -35,6 +35,18 @@ export type StoreSettingsPatch = Partial<StoreSettings>
 
 export const STORE_SETTINGS_CACHE_TAG = "store-settings"
 
+/** Retire the demo identity while preserving custom admin branding. */
+function resolveStoreSettings(data: Partial<StoreSettings>): StoreSettings {
+  const settings = { ...DEFAULT_STORE_SETTINGS, ...data }
+  if (settings.storeName.trim().toUpperCase() === "AURA") {
+    settings.storeName = DEFAULT_STORE_SETTINGS.storeName
+    if (settings.logoUrl === "/aura-logo.png") settings.logoUrl = null
+    if (settings.faviconUrl === "/aura-logo.png") settings.faviconUrl = null
+    if (/streetwear/i.test(settings.tagline)) settings.tagline = DEFAULT_STORE_SETTINGS.tagline
+  }
+  return settings
+}
+
 /** Used if the API is unreachable, so the storefront still renders. */
 
 
@@ -48,7 +60,7 @@ export async function getStoreSettings(): Promise<StoreSettings> {
       next: { tags: [STORE_SETTINGS_CACHE_TAG], revalidate: 300 },
     })
     const data = (await parseJson<{ data: Partial<StoreSettings> }>(response)).data
-    return { ...DEFAULT_STORE_SETTINGS, ...data }
+    return resolveStoreSettings(data)
   } catch (error: unknown) {
     console.error("[settings] unavailable, using defaults:", error)
     return DEFAULT_STORE_SETTINGS
@@ -59,7 +71,7 @@ export async function getStoreSettingsFresh(accessToken: string): Promise<StoreS
   const response = await backendFetch("/settings", {
     headers: { Authorization: `Bearer ${accessToken}` },
   })
-  return { ...DEFAULT_STORE_SETTINGS, ...(await parseJson<{ data: StoreSettings }>(response)).data }
+  return resolveStoreSettings((await parseJson<{ data: StoreSettings }>(response)).data)
 }
 
 export async function updateStoreSettings(
