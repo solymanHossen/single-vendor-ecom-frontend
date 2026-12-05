@@ -88,7 +88,12 @@ export default async function Page() {
 
   return (
     <div className="flex min-h-screen flex-col bg-background font-sans text-foreground antialiased selection:bg-primary selection:text-primary-foreground">
-      <OffersRefresh boundaries={offerSchedule(publicOffers, now).boundaries} />
+      <OffersRefresh
+        boundaries={[
+          ...offerSchedule(publicOffers, now).boundaries,
+          ...(featuredCampaign ? [featuredCampaign.campaign.endsAt] : []),
+        ]}
+      />
       <Header />
       <main className="flex flex-1 flex-col">
         <HeroSection
