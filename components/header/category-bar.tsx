@@ -19,6 +19,11 @@ interface CategoryBarProps {
   onMenuChange: (value: string) => void
 }
 
+// Keep every state on a dark surface: the shared menu primitive uses light
+// focus/open backgrounds, which otherwise wash out this bar's pale labels.
+const DEPARTMENT_CONTROL =
+  "h-10 rounded-lg border border-transparent bg-transparent! px-3.5 text-[13px] font-semibold text-slate-100! transition-[background-color,border-color,color,box-shadow] duration-150 hover:border-cyan-200/25 hover:bg-[#21546a]! hover:text-cyan-100! focus:border-cyan-200/30 focus:bg-[#21546a]! focus:text-cyan-100! focus-visible:ring-2 focus-visible:ring-cyan-200/70 data-open:border-cyan-200/30 data-open:bg-[#21546a]! data-open:text-cyan-100! data-open:hover:bg-[#21546a]! data-open:focus:bg-[#21546a]! data-popup-open:bg-[#21546a]! data-popup-open:hover:bg-[#21546a]! motion-reduce:transition-none"
+
 /** One shared viewport keeps even the last department's submenu on screen. */
 export function CategoryBar({
   categories,
@@ -29,7 +34,7 @@ export function CategoryBar({
 
   const close = () => onMenuChange("")
   return (
-    <div className="hidden border-b border-border/70 bg-card shadow-sm lg:block">
+    <div className="hidden border-y border-cyan-200/15 bg-[linear-gradient(110deg,#0c2035_0%,#12374b_60%,#165469_100%)] text-slate-100 shadow-[0_3px_12px_-6px_rgb(8_32_50/0.4)] lg:block">
       <div className="page-container">
         <NavigationMenu
           aria-label="Shop by department"
@@ -39,7 +44,7 @@ export function CategoryBar({
           skipDelayDuration={250}
           className="static! max-w-none justify-start"
         >
-          <NavigationMenuList className="flex-wrap justify-start gap-x-1 gap-y-0 py-1">
+          <NavigationMenuList className="flex-wrap justify-start gap-x-1.5 gap-y-1 py-1.5">
             {categories.map((category) => (
               <NavigationMenuItem
                 key={category.id}
@@ -47,7 +52,7 @@ export function CategoryBar({
               >
                 {category.children.length > 0 ? (
                   <>
-                    <NavigationMenuTrigger className="h-10 rounded-lg bg-transparent px-3 text-[13px] font-semibold text-foreground hover:bg-primary/8 hover:text-primary data-open:bg-primary/8 data-open:text-primary">
+                    <NavigationMenuTrigger className={DEPARTMENT_CONTROL}>
                       {category.name}
                     </NavigationMenuTrigger>
                     <NavigationMenuContent className="p-0!">
@@ -134,7 +139,7 @@ export function CategoryBar({
                     <Link
                       href={categoryHref(category.slug)}
                       onClick={close}
-                      className="h-10 rounded-lg px-3 text-[13px] font-semibold hover:bg-primary/8 hover:text-primary"
+                      className={DEPARTMENT_CONTROL}
                     >
                       {category.name}
                     </Link>

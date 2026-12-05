@@ -14,6 +14,7 @@ import { collectionHref } from "@/lib/routes"
 import type { CatalogPage } from "@/lib/storefront-types"
 import { getFeaturedCampaign } from "@/lib/backend-campaigns"
 import { FlashSale } from "@/components/home/flash-sale"
+import { ElectronicsCategories } from "@/components/home/electronics-categories"
 
 function toBannerSlide(banner: HeroBanner) {
   return {
@@ -90,12 +91,15 @@ export default async function Page() {
           sideCards={sideBanners.map(toBannerSlide)}
         />
 
-        <div className="page-container space-y-24 pt-12 pb-24 lg:space-y-28 lg:pt-16">
-          <FlashSale
-            featured={featuredCampaign}
-            offers={deals}
-            serverNow={now}
-          />
+        <div className="page-container space-y-24 pt-6 pb-24 lg:space-y-28 lg:pt-8">
+          <div className="space-y-8">
+            <ElectronicsCategories categories={navigation.categories} />
+            <FlashSale
+              featured={featuredCampaign}
+              offers={deals}
+              serverNow={now}
+            />
+          </div>
 
           <DepartmentGrid categories={navigation.categories} />
 

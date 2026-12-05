@@ -33,17 +33,17 @@ export function FlashSale({ featured, offers, serverNow }: FlashSaleProps) {
     <section
       id="flash-sale"
       aria-label="Flash Sale"
-      className="scroll-mt-48 rounded-3xl border border-primary/15 bg-linear-to-br from-primary/6 via-card to-card p-4 sm:p-7"
+      className="scroll-mt-48 rounded-3xl border border-red-500/25 bg-linear-to-br from-red-500/10 via-card to-orange-500/5 p-4 sm:p-7 [&_h2]:text-red-700 dark:[&_h2]:text-red-400"
     >
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-        <span className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.16em] text-primary uppercase">
-          <span className="flex size-8 items-center justify-center rounded-full bg-primary text-primary-foreground">
+        <span className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.16em] text-red-700 uppercase dark:text-red-400">
+          <span className="flex size-8 items-center justify-center rounded-full bg-red-600 text-white">
             <Zap className="size-4 fill-current" aria-hidden="true" />
           </span>
           Special offers
         </span>
         {liveCampaign && (
-          <span className="rounded-full border border-primary/15 bg-primary/8 px-3 py-1 text-xs font-semibold text-primary">
+          <span className="rounded-full border border-red-500/20 bg-red-500/10 px-3 py-1 text-xs font-semibold text-red-700 dark:text-red-400">
             {liveCampaign.campaign.label}
           </span>
         )}
@@ -64,13 +64,13 @@ export function FlashSale({ featured, offers, serverNow }: FlashSaleProps) {
                   target={liveCampaign.campaign.endsAt}
                   serverNow={serverNow}
                   size="sm"
-                  className="[&>span]:bg-primary/10"
+                  className="text-red-700 dark:text-red-400 [&>span]:bg-red-500/10"
                 />
               </div>
             )}
             <Link
               href={href}
-              className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2.5 text-sm font-semibold whitespace-nowrap text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              className="inline-flex items-center gap-2 rounded-full bg-red-600 px-4 py-2.5 text-sm font-semibold whitespace-nowrap text-white transition-colors hover:bg-red-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
               View all offers{" "}
               <ArrowRight className="size-4" aria-hidden="true" />
