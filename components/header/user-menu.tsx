@@ -104,12 +104,12 @@ export function UserMenu() {
       <Button
         variant="outline"
         size="sm"
-        className="ml-1 h-9 rounded-full px-3.5 text-xs font-semibold shadow-xs"
+        className="ml-1 h-9 w-9 rounded-full px-0 text-xs font-semibold shadow-xs sm:w-auto sm:px-3.5"
         asChild
       >
-        <Link href="/login">
-          <LogIn className="mr-1.5 size-3.5" />
-          Sign in
+        <Link href="/login" aria-label="Sign in">
+          <LogIn className="size-3.5 sm:mr-1.5" />
+          <span className="hidden sm:inline">Sign in</span>
         </Link>
       </Button>
     )

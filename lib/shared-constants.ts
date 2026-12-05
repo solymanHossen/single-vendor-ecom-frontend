@@ -6,8 +6,8 @@ import type { ReviewSort } from "./backend-reviews"
 export const DEFAULT_STORE_SETTINGS: StoreSettings = {
   allowRegistration: true,
   enableGoogleLogin: true,
-  storeName: "AURA",
-  tagline: "Next-gen tech & streetwear",
+  storeName: "Talunida Tech",
+  tagline: "Electronics, PC components & gaming",
   logoUrl: null,
   faviconUrl: null,
   supportEmail: null,

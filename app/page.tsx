@@ -13,7 +13,7 @@ import { getCatalogPage, getNavigation } from "@/lib/backend-storefront"
 import { collectionHref } from "@/lib/routes"
 import type { CatalogPage } from "@/lib/storefront-types"
 import { getFeaturedCampaign } from "@/lib/backend-campaigns"
-import { FeaturedCampaignSection } from "@/components/campaigns/featured-campaign"
+import { FlashSale } from "@/components/home/flash-sale"
 
 function toBannerSlide(banner: HeroBanner) {
   return {
@@ -48,7 +48,7 @@ function RailLink({ href, label }: { href: string; label: string }) {
 }
 
 /**
- * Home page flow: hero → departments → deals → collections → new arrivals →
+ * Home page flow: category navigation → hero → flash sale → departments → collections → new arrivals →
  * live offer → best sellers. Every section is server-rendered from live
  * catalog data (cached 60s), so the page is fast, crawlable and never shows
  * placeholder products.
@@ -91,26 +91,13 @@ export default async function Page() {
         />
 
         <div className="page-container space-y-24 pt-12 pb-24 lg:space-y-28 lg:pt-16">
+          <FlashSale
+            featured={featuredCampaign}
+            offers={deals}
+            serverNow={now}
+          />
+
           <DepartmentGrid categories={navigation.categories} />
-
-          {featuredCampaign && <FeaturedCampaignSection featured={featuredCampaign} serverNow={now} />}
-
-          {deals.length > 0 && (
-            <ProductRail
-              title="Top deals"
-              description="The biggest price drops, updated live."
-              action={
-                <RailLink
-                  href={collectionHref("on-sale")}
-                  label="View all deals"
-                />
-              }
-            >
-              {deals.map((product) => (
-                <ProductCard key={product.id} product={product} />
-              ))}
-            </ProductRail>
-          )}
 
           <CollectionsShowcase collections={navigation.collections} />
 

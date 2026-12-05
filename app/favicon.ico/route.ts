@@ -6,6 +6,6 @@ import { getStoreSettings } from "@/lib/backend-settings"
  */
 export async function GET(request: Request): Promise<Response> {
   const settings = await getStoreSettings()
-  const icon = settings.faviconUrl ?? settings.logoUrl ?? "/aura-logo.png"
+  const icon = settings.faviconUrl ?? settings.logoUrl ?? "/talunida-tech-icon.svg"
   return Response.redirect(new URL(icon, request.url), 307)
 }

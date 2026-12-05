@@ -16,7 +16,6 @@ import {
 } from "@/lib/routes"
 import type {
   NavigationCategory,
-  NavigationCollection,
   NavigationProduct,
   StorefrontNavigation,
 } from "@/lib/storefront-types"
@@ -33,16 +32,9 @@ import {
 /** Hover intent: ignore the rail while the pointer is just passing over it. */
 const RAIL_HOVER_DELAY_MS = 90
 
-/**
- * Hover/focus-only motion for collection cards: one soft curve, transform
- * and opacity only (GPU-friendly), disabled for reduced-motion users.
- */
-const HOVER_MOTION =
-  "transition-[transform,opacity,background-color,color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
-
 /** Panels span the full site container and never run past the screen bottom. */
 const PANEL_WIDTH =
-  "w-[100cqw] max-h-[calc(100dvh-7.5rem)] overflow-y-auto overscroll-contain"
+  "w-[100cqw] max-h-[calc(100dvh-12rem)] overflow-y-auto overscroll-contain"
 
 // Rendered sizes — shared by <Image> and the preloader so the browser
 // warms exactly the files the tiles will request.
@@ -50,16 +42,13 @@ const IMAGE_SPECS = {
   rail: { width: 96, height: 96, sizes: "40px" },
   tile: { width: 600, height: 450, sizes: "(min-width: 1536px) 260px, 300px" },
   spotlight: { width: 720, height: 540, sizes: "320px" },
-  collection: {
-    width: 720,
-    height: 900,
-    sizes: "(min-width: 1280px) 25vw, 50vw",
-  },
 } as const
 type ImageSpec = (typeof IMAGE_SPECS)[keyof typeof IMAGE_SPECS]
 
 export interface NavMenuProps {
   navigation: StorefrontNavigation
+  openMenu: string
+  onMenuChange: (value: string) => void
   activeTab?: string
   onTabChange?: (tab: "home" | "shop" | "about") => void
   onScrollToSection?: (id: string) => void
@@ -82,13 +71,6 @@ function preloadMenuImages(navigation: StorefrontNavigation): void {
         (child) =>
           [child.iconUrl, IMAGE_SPECS.tile] as [string | null, ImageSpec]
       )
-    ),
-    ...navigation.collections.map(
-      (collection) =>
-        [collection.previewImageUrl, IMAGE_SPECS.collection] as [
-          string | null,
-          ImageSpec,
-        ]
     ),
   ]
 
@@ -402,97 +384,21 @@ function CatalogPanel({
   )
 }
 
-function CollectionsPanel({
-  collections,
-}: {
-  collections: NavigationCollection[]
-}) {
-  return (
-    <div className={cn(PANEL_WIDTH, "space-y-4 p-4")}>
-      <div className="flex items-end justify-between gap-4 px-2 pt-2">
-        <div className="space-y-1">
-          <h3 className="text-2xl font-semibold tracking-tight text-foreground">
-            Curated collections
-          </h3>
-          <p className="text-base text-muted-foreground">
-            Hand-picked edits, updated live from what shoppers love.
-          </p>
-        </div>
-      </div>
-      <ul className="grid grid-cols-2 gap-4 xl:grid-cols-4" role="list">
-        {collections.map((collection) => (
-          <li key={collection.key}>
-            <NavigationMenuLink asChild>
-              <Link
-                href={collectionHref(collection.key)}
-                className="group relative block aspect-4/3 overflow-hidden rounded-2xl bg-muted p-0 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 xl:aspect-3/4"
-              >
-                <MenuImage
-                  src={collection.previewImageUrl}
-                  spec={IMAGE_SPECS.collection}
-                  className={cn(
-                    HOVER_MOTION,
-                    "duration-700 group-hover:scale-[1.04] group-focus-visible:scale-[1.04]"
-                  )}
-                />
-                {/* Base shade for legibility; a second layer deepens on hover. */}
-                <div className="absolute inset-0 bg-linear-to-t from-black/75 via-black/20 to-transparent" />
-                <div
-                  className={cn(
-                    HOVER_MOTION,
-                    "absolute inset-0 bg-linear-to-t from-black/30 to-transparent opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100"
-                  )}
-                />
-                <span className="absolute top-4 left-4 rounded-full bg-white/90 px-3 py-1 text-sm font-semibold text-black backdrop-blur">
-                  {collection.productCount} products
-                </span>
-                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 text-white">
-                  <div
-                    className={cn(
-                      HOVER_MOTION,
-                      "space-y-1.5 group-hover:-translate-y-1 group-focus-visible:-translate-y-1"
-                    )}
-                  >
-                    <h4 className="text-2xl font-semibold tracking-tight">
-                      {collection.title}
-                    </h4>
-                    <p className="line-clamp-2 text-base text-white/85">
-                      {collection.description}
-                    </p>
-                  </div>
-                  <span
-                    className={cn(
-                      HOVER_MOTION,
-                      "flex size-11 shrink-0 items-center justify-center rounded-full bg-white text-black group-hover:bg-primary group-hover:text-primary-foreground group-focus-visible:bg-primary group-focus-visible:text-primary-foreground"
-                    )}
-                  >
-                    <ArrowRight
-                      className={cn(
-                        HOVER_MOTION,
-                        "size-5 group-hover:translate-x-0.5 group-focus-visible:translate-x-0.5"
-                      )}
-                    />
-                  </span>
-                </div>
-              </Link>
-            </NavigationMenuLink>
-          </li>
-        ))}
-      </ul>
-    </div>
-  )
-}
-
 const TRIGGER_CLASS =
   "h-10 rounded-full bg-transparent px-4 text-[15px] font-medium text-muted-foreground transition-colors duration-300 hover:bg-muted/70 hover:text-foreground focus:bg-muted/70 data-open:bg-muted data-open:text-foreground data-popup-open:bg-muted"
 
 const LINK_CLASS =
   "inline-flex h-10 items-center rounded-full px-4 text-[15px] font-medium text-muted-foreground transition-colors duration-300 hover:bg-muted/70 hover:text-foreground"
 
-export function NavMenu({ navigation, activeTab, onTabChange }: NavMenuProps) {
-  const { categories, collections, spotlight } = navigation
+export function NavMenu({
+  navigation,
+  openMenu,
+  onMenuChange,
+  activeTab,
+  onTabChange,
+}: NavMenuProps) {
+  const { categories, spotlight } = navigation
   // Controlled so the page backdrop can follow the menu's open state.
-  const [openMenu, setOpenMenu] = React.useState("")
   const preloaded = React.useRef(false)
 
   const warmUp = () => {
@@ -504,15 +410,15 @@ export function NavMenu({ navigation, activeTab, onTabChange }: NavMenuProps) {
   return (
     <>
       <NavigationMenu
-        value={openMenu}
-        onValueChange={setOpenMenu}
+        value={openMenu.startsWith("department-") ? "" : openMenu}
+        onValueChange={onMenuChange}
         delayDuration={100}
         onPointerEnter={warmUp}
         onFocusCapture={warmUp}
         // `static!` lets the viewport anchor to the header bar, not this list.
-        className="static! hidden md:flex"
+        className="static! hidden xl:flex"
       >
-        {/* Four plain words: Products · Categories · Collections · Deals */}
+        {/* Primary navigation: Products · Categories · Special Offers */}
         <NavigationMenuList className="flex items-center gap-1">
           <NavigationMenuItem>
             <NavigationMenuLink asChild>
@@ -520,7 +426,10 @@ export function NavMenu({ navigation, activeTab, onTabChange }: NavMenuProps) {
                 href={PRODUCTS_PATH}
                 onClick={() => onTabChange?.("shop")}
                 aria-current={activeTab === "shop" ? "page" : undefined}
-                className={cn(LINK_CLASS, activeTab === "shop" && "text-foreground")}
+                className={cn(
+                  LINK_CLASS,
+                  activeTab === "shop" && "text-foreground"
+                )}
               >
                 Products
               </Link>
@@ -536,23 +445,12 @@ export function NavMenu({ navigation, activeTab, onTabChange }: NavMenuProps) {
                 categories={categories}
                 spotlight={spotlight}
                 onNavigate={() => {
-                  setOpenMenu("")
+                  onMenuChange("")
                   onTabChange?.("shop")
                 }}
               />
             </NavigationMenuContent>
           </NavigationMenuItem>
-
-          {collections.length > 0 && (
-            <NavigationMenuItem value="collections">
-              <NavigationMenuTrigger className={TRIGGER_CLASS}>
-                Collections
-              </NavigationMenuTrigger>
-              <NavigationMenuContent className="p-0!">
-                <CollectionsPanel collections={collections} />
-              </NavigationMenuContent>
-            </NavigationMenuItem>
-          )}
 
           <NavigationMenuItem>
             <NavigationMenuLink asChild>
@@ -562,13 +460,13 @@ export function NavMenu({ navigation, activeTab, onTabChange }: NavMenuProps) {
                 className={cn(LINK_CLASS, "gap-1.5")}
               >
                 <Flame className="size-4 text-rose-600" aria-hidden="true" />
-                Deals
+                Special Offers
               </Link>
             </NavigationMenuLink>
           </NavigationMenuItem>
         </NavigationMenuList>
       </NavigationMenu>
-      <MenuBackdrop visible={openMenu !== ""} />
+      <MenuBackdrop visible={openMenu === "catalog"} />
     </>
   )
 }

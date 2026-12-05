@@ -41,7 +41,6 @@ export interface MobileNavProps {
 export function MobileNav({
   navigation,
   onSearchOpen,
-  cartCount = 0,
   wishlistCount = 0,
 }: MobileNavProps) {
   const [open, setOpen] = React.useState(false)
@@ -55,7 +54,7 @@ export function MobileNav({
         <Button
           variant="ghost"
           size="icon"
-          className="size-9 rounded-full hover:bg-muted/70 md:hidden"
+          className="size-9 rounded-full hover:bg-muted/70 xl:hidden"
           aria-label="Toggle Mobile Menu"
         >
           <Menu className="size-5 text-foreground" />
@@ -78,7 +77,7 @@ export function MobileNav({
             </Link>
           </div>
           <SheetDescription className="text-xs text-muted-foreground">
-            Next-Gen Electronics & Streetwear.
+            Electronics, PC components & gaming essentials.
           </SheetDescription>
         </SheetHeader>
 
@@ -114,7 +113,7 @@ export function MobileNav({
 
           <Separator />
 
-          {/* Same order as the desktop menu: Products · Categories · Collections · Deals */}
+          {/* Quick access to the catalog and offers */}
           <div className="grid grid-cols-2 gap-2">
             <Link
               href={PRODUCTS_PATH}
@@ -130,7 +129,7 @@ export function MobileNav({
               className="flex items-center justify-center gap-2 rounded-xl border border-border/60 p-2.5 text-xs font-semibold text-foreground hover:bg-muted"
             >
               <Flame className="size-3.5 text-rose-600" aria-hidden="true" />
-              Deals
+              Special Offers
             </Link>
           </div>
 
@@ -202,34 +201,6 @@ export function MobileNav({
               </div>
             )}
           </div>
-
-          {navigation.collections.length > 0 && (
-            <>
-              <Separator />
-              <div className="space-y-3">
-                <p className="text-[11px] font-bold tracking-wider text-muted-foreground uppercase">
-                  Collections
-                </p>
-                <div className="grid grid-cols-2 gap-2">
-                  {navigation.collections.map((collection) => (
-                    <Link
-                      key={collection.key}
-                      href={collectionHref(collection.key)}
-                      onClick={handleNavigate}
-                      className="rounded-xl border border-border/60 p-2.5 transition-colors hover:bg-muted"
-                    >
-                      <p className="text-xs font-semibold text-foreground">
-                        {collection.title}
-                      </p>
-                      <p className="text-[11px] text-muted-foreground">
-                        {collection.productCount} products
-                      </p>
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            </>
-          )}
 
           <Separator />
 

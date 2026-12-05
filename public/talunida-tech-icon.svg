@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80" fill="none">
+  <title>Talunida Tech</title>
+  <defs><linearGradient id="brand" x1="6" y1="4" x2="74" y2="76" gradientUnits="userSpaceOnUse"><stop stop-color="#197CA2"/><stop offset="1" stop-color="#0B354F"/></linearGradient></defs>
+  <path d="M20 3H60L77 20V60L60 77H20L3 60V20L20 3Z" fill="url(#brand)"/>
+  <path d="M19 25H62L53 35H45V61H34V35H19V25Z" fill="white"/>
+  <path d="M53 43H63V56L53 66V43Z" fill="#69DCE6"/>
+</svg>

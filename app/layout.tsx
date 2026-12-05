@@ -30,7 +30,7 @@ export async function generateMetadata(): Promise<Metadata> {
     // would be listed first and win in the browser over the admin's upload.
     // Each upload gets a new URL, so browsers never keep a stale cached icon.
     icons: (() => {
-      const icon = settings.faviconUrl ?? settings.logoUrl ?? "/aura-logo.png"
+      const icon = settings.faviconUrl ?? settings.logoUrl ?? "/talunida-tech-icon.svg"
       return { icon, shortcut: icon, apple: icon }
     })(),
   }
