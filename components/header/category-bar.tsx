@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { ArrowRight, Cpu } from "lucide-react"
+import { ArrowRight } from "lucide-react"
 import { categoryHref, PRODUCTS_PATH } from "@/lib/routes"
 import type { NavigationCategory } from "@/lib/storefront-types"
 import {
@@ -22,7 +22,7 @@ interface CategoryBarProps {
 // Keep every state on a dark surface: the shared menu primitive uses light
 // focus/open backgrounds, which otherwise wash out this bar's pale labels.
 const DEPARTMENT_CONTROL =
-  "h-10 rounded-lg border border-transparent bg-transparent! px-3.5 text-[13px] font-semibold text-slate-100! transition-[background-color,border-color,color,box-shadow] duration-150 hover:border-cyan-200/25 hover:bg-[#21546a]! hover:text-cyan-100! focus:border-cyan-200/30 focus:bg-[#21546a]! focus:text-cyan-100! focus-visible:ring-2 focus-visible:ring-cyan-200/70 data-open:border-cyan-200/30 data-open:bg-[#21546a]! data-open:text-cyan-100! data-open:hover:bg-[#21546a]! data-open:focus:bg-[#21546a]! data-popup-open:bg-[#21546a]! data-popup-open:hover:bg-[#21546a]! motion-reduce:transition-none"
+  "h-10 rounded-lg border-0 bg-transparent! px-3.5 text-[13px] font-semibold text-slate-100! transition-[background-color,color,box-shadow] duration-150 hover:bg-[#21546a]! hover:text-cyan-100! focus:bg-[#21546a]! focus:text-cyan-100! focus-visible:ring-2 focus-visible:ring-cyan-200/70 data-open:bg-[#21546a]! data-open:text-cyan-100! data-open:hover:bg-[#21546a]! data-open:focus:bg-[#21546a]! data-popup-open:bg-[#21546a]! data-popup-open:hover:bg-[#21546a]! motion-reduce:transition-none"
 
 /** One shared viewport keeps even the last department's submenu on screen. */
 export function CategoryBar({
@@ -58,9 +58,6 @@ export function CategoryBar({
                     <NavigationMenuContent className="p-0!">
                       <div className="grid max-h-[calc(100dvh-12rem)] w-[100cqw] grid-cols-[270px_1fr] overflow-y-auto overscroll-contain bg-card text-card-foreground xl:grid-cols-[300px_1fr]">
                         <div className="flex flex-col items-start gap-6 bg-[linear-gradient(145deg,#102b43_0%,#155269_100%)] p-7 text-slate-100 xl:p-8">
-                          <span className="flex size-14 items-center justify-center rounded-2xl border border-cyan-100/20 bg-white/10 text-cyan-100">
-                            <Cpu className="size-7" aria-hidden="true" />
-                          </span>
                           <div>
                             <p className="mb-3 text-[11px] font-semibold tracking-[0.16em] text-cyan-100/80 uppercase">
                               Explore department
