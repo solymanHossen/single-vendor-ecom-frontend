@@ -56,20 +56,20 @@ export function CategoryBar({
                       {category.name}
                     </NavigationMenuTrigger>
                     <NavigationMenuContent className="p-0!">
-                      <div className="grid max-h-[calc(100dvh-12rem)] w-[100cqw] grid-cols-[240px_1fr] overflow-y-auto overscroll-contain">
-                        <div className="flex flex-col items-start gap-4 border-r border-border/60 bg-muted/40 p-7">
-                          <span className="flex size-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                            <Cpu className="size-6" aria-hidden="true" />
+                      <div className="grid max-h-[calc(100dvh-12rem)] w-[100cqw] grid-cols-[270px_1fr] overflow-y-auto overscroll-contain bg-card text-card-foreground xl:grid-cols-[300px_1fr]">
+                        <div className="flex flex-col items-start gap-6 bg-[linear-gradient(145deg,#102b43_0%,#155269_100%)] p-7 text-slate-100 xl:p-8">
+                          <span className="flex size-14 items-center justify-center rounded-2xl border border-cyan-100/20 bg-white/10 text-cyan-100">
+                            <Cpu className="size-7" aria-hidden="true" />
                           </span>
                           <div>
-                            <p className="mb-2 text-[10px] font-semibold tracking-[0.18em] text-muted-foreground uppercase">
+                            <p className="mb-3 text-[11px] font-semibold tracking-[0.16em] text-cyan-100/80 uppercase">
                               Explore department
                             </p>
-                            <h2 className="text-xl font-semibold tracking-tight">
+                            <h2 className="text-[28px] leading-tight font-semibold tracking-tight text-white xl:text-3xl">
                               {category.name}
                             </h2>
                             {category.description && (
-                              <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-muted-foreground">
+                              <p className="mt-4 line-clamp-4 text-[15px] leading-relaxed text-slate-200">
                                 {category.description}
                               </p>
                             )}
@@ -78,41 +78,41 @@ export function CategoryBar({
                             <Link
                               href={categoryHref(category.slug)}
                               onClick={close}
-                              className="mt-auto gap-2 px-0 font-semibold text-primary hover:bg-transparent"
+                              className="mt-auto w-full justify-between gap-3 rounded-xl bg-white! px-4 py-3.5 text-[15px] font-semibold text-slate-900! shadow-sm hover:bg-cyan-100! focus:bg-cyan-100!"
                             >
                               View all {category.name}{" "}
                               <ArrowRight className="size-4 shrink-0" />
                             </Link>
                           </NavigationMenuLink>
                         </div>
-                        <div className="p-6">
-                          <div className="mb-4 flex items-center justify-between gap-3 border-b border-border/60 pb-4">
-                            <p className="text-sm font-semibold">
+                        <div className="bg-linear-to-br from-primary/5 via-card to-card p-7 xl:p-8">
+                          <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-primary/10 pb-5">
+                            <p className="text-xl font-semibold tracking-tight text-foreground">
                               Shop by category
                             </p>
-                            <span className="text-xs text-muted-foreground">
+                            <span className="rounded-full border border-primary/10 bg-primary/5 px-3 py-1.5 text-sm font-medium text-muted-foreground">
                               {category.productCount} products
                             </span>
                           </div>
-                          <ul className="grid grid-cols-2 gap-2 xl:grid-cols-3">
+                          <ul className="grid grid-cols-2 gap-3 xl:grid-cols-3 xl:gap-4">
                             {category.children.map((child) => (
                               <li key={child.id}>
                                 <NavigationMenuLink asChild>
                                   <Link
                                     href={categoryHref(child.slug)}
                                     onClick={close}
-                                    className="group flex min-h-16 items-center justify-between gap-4 rounded-xl border border-transparent px-4 py-3 hover:border-primary/15 hover:bg-primary/5 focus:bg-primary/5"
+                                    className="group flex h-full min-h-24 items-center justify-between gap-4 rounded-2xl border border-border/70 bg-card px-5 py-4 text-foreground shadow-xs transition-[border-color,background-color,box-shadow] duration-150 hover:border-primary/35 hover:bg-primary/5 hover:shadow-sm focus:border-primary/40 focus:bg-primary/5 motion-reduce:transition-none"
                                   >
                                     <span className="min-w-0">
-                                      <span className="block text-sm font-medium group-hover:text-primary">
+                                      <span className="block text-lg leading-snug font-semibold text-foreground group-hover:text-primary group-focus-visible:text-primary">
                                         {child.name}
                                       </span>
-                                      <span className="mt-1 block text-xs text-muted-foreground">
+                                      <span className="mt-1.5 block text-sm text-muted-foreground">
                                         {child.productCount} products
                                       </span>
                                     </span>
                                     <ArrowRight
-                                      className="size-4 shrink-0 text-muted-foreground group-hover:text-primary"
+                                      className="size-8 shrink-0 rounded-full bg-primary/6 p-2 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground group-focus-visible:bg-primary group-focus-visible:text-primary-foreground"
                                       aria-hidden="true"
                                     />
                                   </Link>
@@ -124,10 +124,10 @@ export function CategoryBar({
                             <Link
                               href={PRODUCTS_PATH}
                               onClick={close}
-                              className="mt-5 w-fit text-xs text-muted-foreground"
+                              className="mt-6 w-fit gap-2 rounded-lg px-1 py-2 text-[15px] font-medium text-primary hover:bg-transparent focus:bg-transparent"
                             >
                               Browse the complete catalog{" "}
-                              <ArrowRight className="size-3.5" />
+                              <ArrowRight className="size-4" />
                             </Link>
                           </NavigationMenuLink>
                         </div>
